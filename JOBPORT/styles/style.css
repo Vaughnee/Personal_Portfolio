@@ -1,0 +1,988 @@
+/*HOME HTML*/
+
+/*-----COLORS-----*/
+/* Change the colors here and the whole page updates (light and dark) */
+
+/* Light theme (default): black to white */
+body {
+    --bg: #f2f2f2;            /* page background (soft white) */
+    --surface: #ffffff;       /* cards and popups */
+    --panel: #e8e8e8;         /* header, footer, title bars */
+    --panel-dark: #dadada;
+    --ink: #111111;           /* main text */
+    --text-soft: #5c5c5c;     /* softer text */
+    --line: #2a2a2a;          /* thin borders */
+    --shadow: #c8c8c8;        /* hard pixel shadow */
+    --peach: #d4d4d4;         /* hover colors (grays) */
+    --mint: #c8c8c8;
+    --pink: #bcbcbc;
+    --gold: #000000;          /* accent for link hovers */
+    --danger: #3a3a3a;
+}
+
+/* Dark theme: midnight with champagne gold */
+body.dark-theme {
+    --bg: #14161c;
+    --surface: #1b1e26;
+    --panel: #232733;
+    --panel-dark: #2d3343;
+    --ink: #e8e6e1;
+    --text-soft: #9aa0b0;
+    --line: #566079;
+    --shadow: #2a3044;
+    --peach: #4b4234;         /* muted champagne */
+    --mint: #2f4a47;          /* deep teal */
+    --pink: #4a3a48;          /* muted mauve */
+    --gold: #d4b483;          /* champagne gold */
+    --danger: #e5989b;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    text-decoration: none;
+    border: none;
+    outline: none; 
+    font-family: 'Pixelify Sans', sans-serif;
+    letter-spacing: 0.03em; /* gives the pixel font room to breathe */
+    scroll-behavior: smooth;
+}
+
+html {
+    font-size: 62.5%;
+}
+
+body {
+    width: 100%;
+    min-height: 100vh; 
+    overflow-x: hidden;
+    overflow-y: auto;
+    color: var(--ink);
+    background-color: var(--bg);
+    transition: background-color 0.4s ease, color 0.4s ease; 
+}
+
+
+/*-----CLICKY EFFECT-----*/
+/* Small things: lift up on hover, press down on click */
+.hobbies-container-boxes,
+.about-socials-container a,
+.social-icons a,
+.biodata-folder,
+.education-folder,
+.location-folder,
+.portfolio-container button,
+.see-less-button,
+.move-button,
+.close-button {
+    cursor: pointer;
+    transition: all 0.12s steps(3);
+}
+
+.hobbies-container-boxes:hover,
+.about-socials-container a:hover,
+.social-icons a:hover,
+.biodata-folder:hover,
+.education-folder:hover,
+.location-folder:hover,
+.portfolio-container button:hover,
+.see-less-button:hover,
+.move-button:hover,
+.close-button:hover {
+    transform: translate(-2px, -2px);
+    box-shadow: 5px 5px 0 var(--shadow);
+}
+
+.hobbies-container-boxes:active,
+.about-socials-container a:active,
+.social-icons a:active,
+.biodata-folder:active,
+.education-folder:active,
+.location-folder:active,
+.portfolio-container button:active,
+.see-less-button:active,
+.move-button:active,
+.close-button:active {
+    transform: translate(3px, 3px);
+    box-shadow: 0 0 0 var(--shadow);
+}
+
+/* Big things: same idea, bigger movement */
+.home-img img,
+.projects-container-boxes,
+.certificates-boxes {
+    cursor: pointer;
+    transition: all 0.15s steps(3);
+}
+
+.home-img img:hover,
+.projects-container-boxes:hover,
+.certificates-boxes:hover {
+    transform: translate(-3px, -3px);
+    box-shadow: 8px 8px 0 var(--shadow);
+}
+
+.home-img img:active,
+.projects-container-boxes:active,
+.certificates-boxes:active {
+    transform: translate(4px, 4px);
+    box-shadow: 0 0 0 var(--shadow);
+}
+
+/* Links and icon buttons: just hop up a little */
+.logo,
+nav a,
+.sound-button,
+.light-dark-toggle {
+    transition: all 0.12s steps(3);
+}
+
+.logo:hover,
+nav a:hover,
+.sound-button:hover,
+.light-dark-toggle:hover {
+    transform: translateY(-2px);
+}
+
+.logo:active,
+nav a:active,
+.sound-button:active,
+.light-dark-toggle:active {
+    transform: translateY(2px);
+}
+
+
+header {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    padding-right: 30px;
+    padding-left: 30px;
+    padding-top:15px;
+    padding-bottom: 15px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    z-index: 1;
+    background-color: var(--panel);
+    border-bottom: 1px solid var(--line);
+    box-shadow: 0 2px 6px rgba(0,0,0,0.08);
+}
+
+nav {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+nav a {
+    position: relative;
+    font-size: 16px;
+    letter-spacing: 0.08em;
+    color: var(--text-soft);
+    margin-left: 18px;
+    font-weight: 500;
+    text-decoration: none;        
+}
+
+.switches-container {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    padding: 6px 10px;
+    background-color: var(--panel-dark);
+    border-radius: 20px;
+    box-shadow: 0 1px 4px rgba(0,0,0,0.1);
+}
+
+nav a:hover {
+    color: var(--gold);
+}
+
+section {
+    min-height: 100vh;
+    padding: 8rem 9% 5rem; /* increased top padding */
+}
+
+.sound-button {
+    text-decoration: none;
+    background: none;
+    display: flex;
+    align-items: center;
+    border: none;
+    cursor: pointer;
+}
+
+.light-dark-toggle {
+    text-decoration: none;
+    background: none;
+    display: flex;
+    align-items: center;
+    border: none;
+    cursor: pointer;
+}
+
+.toggle-icon {
+    height: 15px;
+    width: 15px;
+}
+
+.sound-icon {
+    height: 15px;
+    width: 15px;
+}
+
+/* Makes dark icons visible in dark theme (delete this if your icons are already light) */
+body.dark-theme .toggle-icon,
+body.dark-theme .sound-icon {
+    filter: invert(1);
+}
+
+.home {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 8rem;
+}
+
+.home .home-content h1 {
+    font-size: 50px;
+    font-weight: 700;
+    line-height: 1.3;
+    letter-spacing: 0.05em;
+}
+
+.home-content h3{
+    font-size: 20px;
+    margin-left: 3px;
+    margin-bottom: 1rem;
+    font-weight: 700;
+    line-height: 1.5;
+    letter-spacing: 0.06em;
+}
+
+.home-img {
+    border-radius: 50%;
+    max-width: 100%;
+    height: auto;
+}
+
+.home-img img {
+  width: 45rem;
+  height: 45rem;
+  object-fit: cover;
+  border-radius: 50%;
+  border: 2px solid var(--line);
+  box-shadow: 6px 6px 0 var(--shadow);
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+.skills {
+    padding-top: 100px;
+}
+
+span {
+    color: var(--text-soft);
+}
+
+.picons {
+    height: 150px;
+}
+
+.social-icons a {
+    color: var(--text-soft);
+    display: inline-flex;
+    justify-content: center;
+    align-items: center;
+    width: 4rem;
+    height: 4rem;
+    background-color: transparent;
+    border: 0.15rem solid var(--shadow);
+    font-size: 1.8rem;
+    border-radius: 50%;
+    margin: 1.5rem 1rem;
+    box-shadow: 3px 3px 0 var(--shadow);
+}
+
+.social-icons a:hover {
+    color: var(--ink);
+    background-color: var(--panel);
+    border-color: var(--line);
+}
+
+
+/*-----ABOUT SECTION-----*/
+
+header {
+    animation: anime 0.5s ease forwards;
+}
+
+@keyframes anime {
+    from {
+        opacity: 0;
+        transform: translate(0%, -40px);
+    }
+    to {
+        opacity: 1;
+        transform: translate(0%, 0);
+    }
+}
+
+main img {
+    height: 200px;
+    width: 200px;
+}
+
+.logo {
+    display: inline-block; /* needed so the logo can move on hover */
+    letter-spacing: 0.2em;
+    color: var(--ink);
+}
+
+.logo:hover {
+    color: var(--gold);
+}
+
+
+@view-transition {
+    navigation: auto;
+}
+
+/*STARTING AGAIN FROM HERE*/
+/* GRID VERSION OF ABOUT ME  */
+.about {
+    display: flex;
+    justify-content: center;
+    align-items: stretch;
+    gap: 30px;
+    border-bottom: solid 1px var(--line);
+}
+
+.about-left-container {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    gap: 40px;
+    padding: 50px;
+    background-color: var(--surface);
+    border: 2px solid var(--line);
+    box-shadow: 6px 6px 0 var(--shadow);
+    margin-top: 35px;
+}
+
+.personal-info h2 {
+    font-size: 1.6rem;
+    font-weight: 500;
+    letter-spacing: 0.35em;
+    color: var(--text-soft);
+    margin-bottom: 12px;
+}
+
+.about-left-container h1 {
+    font-size: 3rem;
+    line-height: 1.3;
+    letter-spacing: 0.05em;
+    margin-bottom: 20px;
+    color: var(--ink);
+}
+
+.about-left-container p {
+    text-align: left;
+    font-size: 1.8rem;
+    line-height: 1.9;
+    letter-spacing: 0.04em;
+    color: var(--text-soft);
+}
+
+.keycap {
+    display: inline-block;
+    padding: 2px 6px;
+    margin: 0 2px;
+    color: var(--ink);
+    background-color: var(--panel);
+    border: 1px solid var(--shadow);
+    border-radius: 4px;
+    font-size: 1rem;
+    letter-spacing: 0.1em;
+}
+
+.about-me-photo {
+    width:32rem;
+    height:36rem;
+    object-fit: cover;
+    cursor: pointer;
+}
+
+.photo-wrapper {
+    position: relative;
+    display: inline-block;
+    padding: 20px; /* ✅ space so corners don’t touch the image */
+}
+
+/* Top-left corner */
+.photo-wrapper::before {
+    content: "";
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 25px;
+    height: 25px;
+    border-top: 2px solid var(--ink);
+    border-left: 2px solid var(--ink);
+}
+
+/* Bottom-right corner */
+.photo-wrapper::after {
+    content: "";
+    position: absolute;
+    bottom: 0;
+    right: 0;
+    width: 25px;
+    height: 25px;
+    border-bottom: 2px solid var(--ink);
+    border-right: 2px solid var(--ink);
+}
+
+/* Top-right corner */
+.photo-wrapper .corner-top-right {
+    position: absolute;
+    top: 0;
+    right: 0;
+    width: 25px;
+    height: 25px;
+    border-top: 2px solid var(--ink);
+    border-right: 2px solid var(--ink);
+}
+
+/* Bottom-left corner */
+.photo-wrapper .corner-bottom-left {
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    width: 25px;
+    height: 25px;
+    border-bottom: 2px solid var(--ink);
+    border-left: 2px solid var(--ink);
+}
+
+.about-hobbies-container {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 10px;
+}
+
+.hobbies-container-boxes {
+    height: 60px;
+    width: 250px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    font-size: 1.4rem;
+    letter-spacing: 0.1em;
+    background-color: var(--surface);
+    border: 1px solid var(--line);
+    box-shadow: 3px 3px 0 var(--shadow);
+}
+
+.hobbies-container-boxes:nth-child(1):hover {
+    background-color: var(--peach);
+}
+
+.hobbies-container-boxes:nth-child(2):hover {
+    background-color: var(--mint);
+}
+
+.hobbies-container-boxes:nth-child(3):hover {
+    background-color: var(--pink);
+}
+
+.about-right-container {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    padding: 40px;
+    background-color: var(--surface);
+    border: 2px solid var(--line);
+    box-shadow: 6px 6px 0 var(--shadow);
+    margin-top: 35px;
+}
+
+.cool-stuffs-container {
+    background-color: var(--panel);
+    border: 1px solid var(--line);
+    padding: 10px;
+}
+
+.touch-container {
+    margin-top: 15px;
+}
+
+.touch-container h2 {
+    letter-spacing: 0.2em;
+}
+
+.about-socials-container {
+    display: flex;
+    justify-content: space-evenly;
+    align-items: center;
+    border: 1px solid var(--line);
+}
+
+.about-socials-container a {
+    color: var(--ink);
+    display: inline-flex;
+    justify-content: center;
+    align-items: center;
+    width: 3.6rem;   /* slightly smaller */
+    height: 3.6rem;
+    background-color: transparent;
+    border: 0.15rem solid var(--shadow);
+    font-size: 1.8rem;
+    border-radius: 50%;
+    margin: 1rem;
+    box-shadow: 3px 3px 0 var(--shadow);
+}
+
+.about-socials-container a:hover {
+    background-color: var(--panel);
+    border-color: var(--line);
+}
+
+
+/*-----EDUCATION SECTION-----*/
+.education {
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    border-bottom: 1px solid var(--line);
+}
+
+.folder {
+    height: 12px;
+    width: 12px;
+}
+
+.education-exe {
+    background-color: var(--panel);
+    padding: 25px;
+    border: 1px solid var(--line);
+    font-size: 1.5rem;
+    letter-spacing: 0.15em;
+}
+
+.education-path {
+    background-color: var(--surface);
+    padding: 20px;
+    border: 1px solid var(--line);
+    font-size: 1.5rem;
+    letter-spacing: 0.06em;
+    color: var(--text-soft);
+}
+
+.education-folder-renderer-container {
+    display: flex;
+    flex: 1;
+    flex-direction: row;
+    border: 1px solid var(--line);
+}
+
+.education-folder-container {
+    display: flex;
+    flex-direction: column;
+    flex: 0 0 250px;
+    padding: 20px;
+    gap: 10px;
+    background-color: var(--surface);
+    border: 1px solid var(--line);
+}
+
+.education-folder-container h2 {
+    font-size: 1.4rem;
+    font-weight: 500;
+    letter-spacing: 0.3em;
+    color: var(--text-soft);
+    margin-bottom: 5px;
+}
+
+.biodata-folder,
+.education-folder,
+.location-folder {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 20px;
+    font-size: 1.5rem;
+    letter-spacing: 0.06em;
+    background-color: var(--panel);
+    border: 1px solid var(--line);
+    box-shadow: 3px 3px 0 var(--shadow);
+}
+
+.biodata-folder:hover,
+.education-folder:hover,
+.location-folder:hover {
+    background-color: var(--peach);
+}
+
+
+.education-renderer {
+    flex: 1;
+    background-color: var(--surface);
+    padding: 20px;
+    font-size: 1.5rem;
+    letter-spacing: 0.15em;
+    color: var(--text-soft);
+} 
+
+/*-----PORTFOLIO CONTAINER -----*/
+.portfolio {
+    border-bottom: 1px solid var(--line);
+}
+
+.portfolio-header {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+.projects-header h1,
+.portfolio-header h1 {
+    letter-spacing: 0.2em;
+    margin-bottom: 30px;
+}
+
+.portfolio-container {
+    display: flex;
+    gap: 20px;
+    justify-content: center;
+    align-items: center;
+    flex-wrap: wrap;
+    padding: 15px;
+    background-color: var(--bg);
+}
+
+.portfolio-container button {
+    padding: 12px 24px;
+    font-size: 1.5rem;
+    letter-spacing: 0.12em;
+    color: var(--ink);
+    background-color: var(--panel);
+    border: 1px solid var(--line);
+    box-shadow: 3px 3px 0 var(--shadow);
+}
+
+.portfolio-container button:hover {
+    background-color: var(--panel-dark);
+}
+
+/*-----PROJECTS SECTION-----*/
+.projects {
+    border-bottom: 1px solid var(--line);
+}
+
+.projects-header {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+.projects-container {
+    display: flex;
+    gap: 20px;
+    justify-content: center;
+    align-items: center;
+    flex-wrap: wrap;
+    padding: 15px;
+}
+
+.projects-container-boxes {
+    height: 350px;
+    width: 350px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    font-size: 1.8rem;
+    letter-spacing: 0.12em;
+    background-color: var(--surface);
+    border: 1px solid var(--line);
+    box-shadow: 4px 4px 0 var(--shadow);
+    border-radius: 8px;  
+}
+
+.projects-container-boxes:nth-child(1):hover,
+.certificates-boxes:nth-child(3n+1):hover {
+    background-color: var(--peach);
+}
+
+.projects-container-boxes:nth-child(2):hover,
+.certificates-boxes:nth-child(3n+2):hover {
+    background-color: var(--mint);
+}
+
+.projects-container-boxes:nth-child(3):hover,
+.certificates-boxes:nth-child(3n+3):hover {
+    background-color: var(--pink);
+}
+
+
+.projects-button-container {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    background-color: var(--bg);
+    padding: 40px;
+    margin-top: 40px;
+}
+
+.see-less-button {
+    background-color: var(--surface);
+    color: var(--danger);            /* soft red text */
+    padding: 12px 24px;              /* balanced spacing */
+    border: 1px solid var(--line);
+    border-radius: 6px;              /* smooth corners */
+    font-size: 1.4rem;
+    letter-spacing: 0.12em;
+    font-weight: 500;
+    box-shadow: 3px 3px 0 var(--shadow);
+}
+
+.see-less-button:hover {
+    background-color: var(--danger); /* accent red on hover */
+    color: var(--surface);           /* contrast text */
+}
+
+
+/*-----CONTACT SECTION-----*/
+.contact {
+    border-bottom: 1px solid var(--line);
+}
+
+.contact-container {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: center;
+    gap: 30px;
+    padding: 40px;
+    background-color: var(--surface);
+    border: 2px solid var(--line);
+    box-shadow: 6px 6px 0 var(--shadow);
+}
+
+.contact-left h1 {
+    line-height: 1.3;
+    letter-spacing: 0.05em;
+    margin-bottom: 15px;
+}
+
+.contact-left p {
+    font-size: 1.6rem;
+    line-height: 1.9;
+    letter-spacing: 0.04em;
+    color: var(--text-soft);
+}
+
+.contact-center h1,
+.contact-right h1 {
+    letter-spacing: 0.15em;
+}
+
+.contact-right a {
+    color: var(--ink);
+    font-size: 2rem;
+    margin-right: 12px;
+}
+
+.contact-input-container {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    height: 450px;
+    width: 450px;
+    background-color: var(--surface);
+    box-shadow: 0 2px 6px rgba(0,0,0,0.08);
+    border-radius: 8px;
+}
+
+/*-----FOOTER SECTION-----*/
+footer {
+    display: flex;
+    align-items: center;
+    padding: 20px;
+    background-color: var(--panel);
+    box-shadow: 0 2px 6px rgba(0,0,0,0.08);
+    border-radius: 6px;  
+}
+
+footer h1 {
+    font-size: 1.4rem;
+    font-weight: 500;
+    letter-spacing: 0.2em;
+    color: var(--text-soft);
+}
+
+/*-----JAVASCRIPT GENERATED HTML-----*/
+.certificates-container {
+    display: flex;
+    gap: 20px;
+    justify-content: center;
+    align-items: center;
+    flex-wrap: wrap;
+}
+
+.certificates-boxes {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    height: 250px;
+    width: 380px;
+    font-size: 1.6rem;
+    letter-spacing: 0.12em;
+    background-color: var(--surface);
+    border: 1px solid var(--line);
+    box-shadow: 4px 4px 0 var(--shadow);
+    border-radius: 8px;
+    margin-top: 30px;
+}
+
+.to-be-deleted {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+.temp-text-delete {
+    margin-top:50px;
+}
+
+/* Popup container */
+.ropasor {
+    display: none;              /* hidden by default */
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    justify-content: center;
+    align-items: center;
+    background: rgba(0,0,0,0.3); /* semi-transparent overlay */
+}
+
+/* Inner card */
+.ropasor-content {
+    background: var(--surface);
+    color: var(--ink);
+    padding: 30px;
+    border: 1px solid var(--line);
+    border-radius: 8px;
+    width: 400px;
+    box-shadow: 6px 6px 12px rgba(0,0,0,0.15); /* shadow bottom + right */
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+}
+
+/* Title row */
+.ropasor-header {
+    width: 100%;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 20px;
+}
+
+.title {
+    font-size: 28px;
+    font-weight: bold;
+    letter-spacing: 0.15em;
+    margin: 0;
+}
+
+.close-button {
+    background: var(--panel);
+    color: var(--ink);
+    border: none;
+    font-size: 16px;
+    padding: 4px 8px;
+    border-radius: 4px;
+}
+
+.close-button:hover {
+    background: var(--pink);
+}
+
+/* RPS buttons row */
+.ropasor-buttons {
+    display: flex;
+    justify-content: center;
+    margin-bottom: 30px;
+}
+
+.move-button {
+    background-color: transparent;
+    border: 3px solid var(--shadow);
+    width: 100px;
+    height: 100px;
+    border-radius: 50%;
+    margin: 0 10px;
+}
+
+.move-button:hover {
+    background-color: var(--panel);
+}
+
+.move-icon {
+    height: 50px;
+}
+
+/* Scores */
+.result {
+    font-size: 22px;
+    font-weight: bold;
+    margin-bottom: 15px;
+    text-align: center;
+}
+
+.score {
+    font-size: 18px;
+    text-align: center;
+}
+
+.blurred {
+    filter: blur(5px);
+    transition: filter 0.3s ease;
+}
+
+/*typetest*/
+
+.typetest {
+    display: none;              /* hidden by default */
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    justify-content: center;
+    align-items: center;
+    background: rgba(0,0,0,0.3); /* semi-transparent overlay */
+}
+
+.typetest-content {
+    background: var(--surface);
+    color: var(--ink);
+    padding: 30px;
+    border: 1px solid var(--line);
+    border-radius: 8px;
+    width: 400px;
+    box-shadow: 6px 6px 12px rgba(0,0,0,0.15); /* shadow bottom + right */
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+}

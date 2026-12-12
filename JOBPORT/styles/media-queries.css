@@ -1,0 +1,369 @@
+/*-----MEDIA QUERIES-----*/
+/* Load this file AFTER style.css so these rules can override it */
+/* Breakpoints: 1100px (small laptop), 900px (tablet), 600px (phone), 400px (small phone) */
+
+
+/*-----LARGE SCREENS-----*/
+@media (min-width: 1600px) {
+    section {
+        padding-left: 12%;
+        padding-right: 12%;
+    }
+}
+
+
+/*-----SMALL LAPTOP (1100px and below)-----*/
+@media (max-width: 1100px) {
+    section {
+        padding: 8rem 5% 5rem;
+    }
+
+    /* About */
+    .about-left-container {
+        padding: 40px;
+    }
+
+    .about-left-container h1 {
+        font-size: 2.6rem;
+    }
+
+    .about-hobbies-container {
+        flex-wrap: wrap;
+    }
+
+    .hobbies-container-boxes {
+        width: auto;
+        flex: 1 1 140px;
+    }
+
+    /* Home page */
+    .home {
+        gap: 4rem;
+    }
+
+    .home .home-content h1 {
+        font-size: 40px;
+    }
+
+    .home-img img {
+        width: 35rem;
+        height: 35rem;
+    }
+}
+
+
+/*-----TABLET (900px and below)-----*/
+@media (max-width: 900px) {
+
+    /* Header and navigation wrap into two rows */
+    header {
+        flex-wrap: wrap;
+        justify-content: center;
+        gap: 10px;
+        padding-right: 20px;
+        padding-left: 20px;
+        padding-top: 12px;
+        padding-bottom: 12px;
+    }
+
+    nav {
+        flex-wrap: wrap;
+        justify-content: center;
+    }
+
+    nav a {
+        margin-left: 0;
+    }
+
+    /* More top space because the header is taller now */
+    section {
+        padding: 14rem 5% 4rem;
+    }
+
+    /* About stacks into one column */
+    .about {
+        flex-direction: column;
+        gap: 30px;
+    }
+
+    .about-right-container {
+        margin-top: 0;
+    }
+
+    .photo-wrapper {
+        align-self: center;
+    }
+
+    /* Education stacks into one column */
+    .education-folder-renderer-container {
+        flex-direction: column;
+    }
+
+    .education-folder-container {
+        flex: none;
+        width: 100%;
+    }
+
+    .education-renderer {
+        min-height: 200px;
+    }
+
+    /* Projects and certificates shrink to fit */
+    .projects-container-boxes {
+        width: 100%;
+        max-width: 350px;
+        height: 300px;
+    }
+
+    .certificates-boxes {
+        width: 100%;
+        max-width: 380px;
+        height: 220px;
+    }
+
+    /* Contact stacks into one column */
+    .contact-container {
+        flex-direction: column;
+        align-items: flex-start;
+        padding: 30px;
+    }
+
+    .contact-left h1 {
+        font-size: 3rem;
+    }
+
+    .contact-input-container {
+        width: 100%;
+        height: 380px;
+    }
+
+    /* Home page stacks and centers */
+    .home {
+        flex-direction: column;
+        gap: 3rem;
+        text-align: center;
+    }
+
+    .home-img img {
+        width: 30rem;
+        height: 30rem;
+    }
+
+    .home .home-content h1 {
+        font-size: 36px;
+    }
+
+    .home-content h3 {
+        font-size: 18px;
+        margin-left: 0;
+    }
+
+    .home-content nav {
+        justify-content: center;
+    }
+}
+
+
+/*-----PHONE (600px and below)-----*/
+@media (max-width: 600px) {
+
+    /* Header */
+    header h1 {
+        font-size: 1.8rem;
+    }
+
+    nav {
+        gap: 6px;
+    }
+
+    nav a {
+        font-size: 13px;
+    }
+
+    .switches-container {
+        padding: 4px 8px;
+    }
+
+    section {
+        padding: 14rem 5% 4rem;
+    }
+
+    /* About */
+    .about-left-container {
+        gap: 30px;
+        padding: 25px;
+    }
+
+    .about-left-container h1 {
+        font-size: 2.2rem;
+    }
+
+    .about-left-container p {
+        font-size: 1.5rem;
+        line-height: 1.8;
+    }
+
+    .personal-info h2 {
+        font-size: 1.3rem;
+        letter-spacing: 0.25em;
+    }
+
+    .hobbies-container-boxes {
+        flex: 1 1 100%;
+    }
+
+    .about-right-container {
+        padding: 25px;
+    }
+
+    .photo-wrapper {
+        padding: 15px;
+    }
+
+    .about-me-photo {
+        width: 100%;
+        max-width: 26rem;
+        height: auto;
+        aspect-ratio: 32 / 36;
+    }
+
+    /* Education */
+    .education-exe,
+    .education-path {
+        padding: 15px;
+        font-size: 1.3rem;
+        word-break: break-word;
+    }
+
+    .education-folder-container {
+        padding: 15px;
+    }
+
+    /* Section titles */
+    .projects-header h1,
+    .portfolio-header h1 {
+        font-size: 3rem;
+        letter-spacing: 0.12em;
+    }
+
+    /* Portfolio buttons go full width */
+    .portfolio-container {
+        flex-direction: column;
+        align-items: stretch;
+    }
+
+    /* Projects and certificates */
+    .projects-container-boxes {
+        height: 240px;
+    }
+
+    .certificates-boxes {
+        height: 180px;
+    }
+
+    .projects-button-container {
+        padding: 20px;
+        margin-top: 20px;
+    }
+
+    /* Contact */
+    .contact-container {
+        padding: 25px;
+        gap: 25px;
+    }
+
+    .contact-left h1 {
+        font-size: 2.4rem;
+    }
+
+    .contact-center h1,
+    .contact-right h1 {
+        font-size: 2rem;
+    }
+
+    .contact-input-container {
+        height: 320px;
+    }
+
+    /* Footer */
+    footer h1 {
+        font-size: 1.2rem;
+        letter-spacing: 0.15em;
+    }
+
+    /* Popups (Ropasor and Type Test) */
+    .ropasor-content,
+    .typetest-content {
+        width: 90%;
+        max-width: 400px;
+        padding: 20px;
+    }
+
+    .title {
+        font-size: 22px;
+    }
+
+    .move-button {
+        width: 80px;
+        height: 80px;
+        margin: 0 6px;
+    }
+
+    .move-icon {
+        height: 40px;
+    }
+
+    /* Home page */
+    .home .home-content h1 {
+        font-size: 30px;
+    }
+
+    .home-content h3 {
+        font-size: 16px;
+    }
+
+    .home-img img {
+        width: 22rem;
+        height: 22rem;
+    }
+}
+
+
+/*-----SMALL PHONE (400px and below)-----*/
+@media (max-width: 400px) {
+    header {
+        padding-right: 12px;
+        padding-left: 12px;
+    }
+
+    nav a {
+        font-size: 12px;
+        letter-spacing: 0.04em;
+    }
+
+    .about-left-container h1 {
+        font-size: 2rem;
+    }
+
+    .projects-header h1,
+    .portfolio-header h1 {
+        font-size: 2.6rem;
+    }
+
+    .projects-container-boxes {
+        height: 200px;
+    }
+
+    .contact-left h1 {
+        font-size: 2.1rem;
+    }
+
+    .home .home-content h1 {
+        font-size: 26px;
+    }
+
+    .home-img img {
+        width: 18rem;
+        height: 18rem;
+    }
+}
